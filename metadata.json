@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "pargee"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Windows 2000 / Plasma2000 styled monitor for Antigravity, Codex, and Claude Code usage limits and burn rate",
+        "EnabledByDefault": true,
+        "Icon": "utilities-system-monitor",
+        "Id": "org.plasma2000.aiquota",
+        "License": "GPL-3.0-or-later",
+        "Name": "AI Quota Monitor",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
