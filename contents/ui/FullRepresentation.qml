@@ -11,10 +11,11 @@ Item {
 
     readonly property bool showSparklines: Plasmoid.configuration.showSparklines !== false
 
-    implicitWidth: Math.round(410 * theme.scale)
+    // Standard Plasma2000 stackable desktop column width (410px)
+    implicitWidth: 410
     implicitHeight: Math.min(760, Math.max(240, mainCol.implicitHeight + 14))
     Layout.minimumWidth: 340
-    Layout.preferredWidth: implicitWidth
+    Layout.preferredWidth: 410
     Layout.minimumHeight: 200
     Layout.preferredHeight: implicitHeight
 
