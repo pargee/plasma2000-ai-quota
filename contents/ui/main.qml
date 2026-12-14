@@ -74,6 +74,27 @@ PlasmoidItem {
         execSource.connectSource(cmd);
     }
 
+    function launchProviderCli(providerId, status) {
+        var cliCmd = "";
+        if (providerId === "claude") {
+            cliCmd = (status === "needs_launch") ? "claude" : "claude auth login";
+        } else if (providerId === "codex") {
+            cliCmd = "codex login";
+        } else if (providerId === "agy") {
+            cliCmd = "agy login";
+        } else {
+            return;
+        }
+        _cmdSeq += 1;
+        var launchScript =
+            "if command -v ghostty >/dev/null 2>&1; then nohup ghostty -e " + cliCmd + " >/dev/null 2>&1 & " +
+            "elif command -v konsole >/dev/null 2>&1; then nohup konsole -e " + cliCmd + " >/dev/null 2>&1 & " +
+            "elif command -v alacritty >/dev/null 2>&1; then nohup alacritty -e " + cliCmd + " >/dev/null 2>&1 & " +
+            "elif command -v xterm >/dev/null 2>&1; then nohup xterm -e " + cliCmd + " >/dev/null 2>&1 & fi";
+        actionSource.connectSource("sh -c " + shellQuote(launchScript) + " #cli=" + _cmdSeq);
+        postLaunchRefresh.restart();
+    }
+
     function updateTooltip() {
         var lines = [];
         for (var i = 0; i < providers.length; i++) {
@@ -126,6 +147,22 @@ PlasmoidItem {
             }
             root.updateTooltip();
         }
+    }
+
+    Plasma5Support.DataSource {
+        id: actionSource
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(sourceName, data) {
+            disconnectSource(sourceName);
+        }
+    }
+
+    Timer {
+        id: postLaunchRefresh
+        interval: 8000
+        repeat: false
+        onTriggered: root.refresh(true)
     }
 
     Timer {

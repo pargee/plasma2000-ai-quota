@@ -8,7 +8,7 @@ KCM.SimpleKCM {
     id: cfgPage
 
     property string cfg_themeMode: "plasma2000"
-    property string cfg_panelStyle: "chips"
+    property string cfg_panelStyle: "bars"
     property alias cfg_pollIntervalSec: pollSpin.value
     property alias cfg_fontScalePct: scaleSpin.value
     property alias cfg_enableAgy: agyCheck.checked
@@ -54,8 +54,8 @@ KCM.SimpleKCM {
             textRole: "text"
             valueRole: "value"
             model: [
+                { text: "Win2000 provider icons + vertical tray bars", value: "bars" },
                 { text: "Provider chips (AGY / CDX / CLD + % + mini bar)", value: "chips" },
-                { text: "Win2000 Task Manager vertical tray bars", value: "bars" },
                 { text: "Single tightest-limit indicator", value: "worst" }
             ]
             Component.onCompleted: {

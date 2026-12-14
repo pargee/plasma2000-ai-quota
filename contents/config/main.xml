@@ -9,7 +9,7 @@
             <default>plasma2000</default>
         </entry>
         <entry name="panelStyle" type="String">
-            <default>chips</default>
+            <default>bars</default>
         </entry>
         <entry name="pollIntervalSec" type="Int">
             <default>180</default>

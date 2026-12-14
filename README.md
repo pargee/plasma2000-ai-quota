@@ -4,6 +4,8 @@ A KDE Plasma 6 desktop & panel widget (`org.plasma2000.aiquota`) that tracks you
 
 ![AI Quota Monitor in Plasma2000 Theme](screenshots/widget.png)
 
+![AI Quota Monitor in Windows 2000 Taskbar Tray](screenshots/tray.png)
+
 ## Features
 
 - **All Three Providers in One Place:**
@@ -16,7 +18,7 @@ A KDE Plasma 6 desktop & panel widget (`org.plasma2000.aiquota`) that tracks you
   - **Live Burn Rate & ETA to Limit:** Stores lightweight local samples in `~/.cache/org.plasma2000.aiquota/history.json` to compute active `%/hr` consumption, projected time to 100% (`Limit in ~9m` vs `Safe (~57% at reset)`), and a **Win2000 Task Manager oscilloscope sparkline**.
 - **Desktop + Panel Form Factors:**
   - **Desktop Widget:** Lives directly on your desktop as an always-visible Windows 2000 System Monitor panel.
-  - **Taskbar / Panel:** Automatically collapses into a compact indicator with three selectable styles (`Provider chips`, `Win2000 Task Manager vertical tray bars`, or `Single tightest-limit indicator`), middle-click to force refresh, left-click to open the Win2000 popup.
+  - **Taskbar / Panel:** Automatically collapses into a compact tray indicator with three selectable styles (**Win2000 provider icons + dual 5h/7d vertical tray bars** by default, `Provider chips`, or `Single tightest-limit indicator`), middle-click to force refresh, left-click to open the Win2000 popup.
 - **Themeable & Scalable:** Uses exact Plasma2000 tokens (`#D4D0C8` putty face, crisp 2px bevels, `#0A246A → #A6CAF0` titlebar gradient, segmented `#0A246A` progress blocks) by default, or switch to **Follow System Plasma Theme**, plus an `85%`–`150%` **Text scale** setting for HiDPI/4K displays.
 
 ## Prerequisites

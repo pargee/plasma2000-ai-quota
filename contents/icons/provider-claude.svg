@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Clean-room pixel-sharp Claude starburst emblem -->
+  <rect x="1" y="1" width="14" height="14" fill="#B8562F"/>
+  <rect x="1" y="1" width="14" height="1" fill="#E38B66"/>
+  <rect x="1" y="1" width="1" height="14" fill="#E38B66"/>
+  <rect x="1" y="14" width="14" height="1" fill="#6E2E14"/>
+  <rect x="14" y="1" width="1" height="14" fill="#6E2E14"/>
+  <!-- Crisp 8-ray starburst -->
+  <rect x="7" y="3" width="2" height="10" fill="#FFE6D5"/>
+  <rect x="3" y="7" width="10" height="2" fill="#FFE6D5"/>
+  <rect x="4" y="4" width="2" height="2" fill="#FFD1B3"/>
+  <rect x="10" y="4" width="2" height="2" fill="#FFD1B3"/>
+  <rect x="4" y="10" width="2" height="2" fill="#FFD1B3"/>
+  <rect x="10" y="10" width="2" height="2" fill="#FFD1B3"/>
+  <rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/>
+</svg>

@@ -12,6 +12,13 @@ Item {
 
     readonly property bool showSparklines: Plasmoid.configuration.showSparklines !== false
 
+    function providerIconUrl(id) {
+        if (id === "agy") return Qt.resolvedUrl("../icons/provider-agy.svg");
+        if (id === "codex") return Qt.resolvedUrl("../icons/provider-codex.svg");
+        if (id === "claude") return Qt.resolvedUrl("../icons/provider-claude.svg");
+        return "";
+    }
+
     // Standard Plasma2000 stackable desktop column width (410px)
     implicitWidth: 410
     implicitHeight: Math.min(760, Math.max(240, mainCol.implicitHeight + 14))
@@ -175,6 +182,18 @@ Item {
                                 Layout.fillWidth: true
                                 spacing: 6
 
+                                Image {
+                                    readonly property var iconSrc: full.providerIconUrl(modelData.id)
+                                    visible: iconSrc.toString().length > 0
+                                    Layout.preferredWidth: 16
+                                    Layout.preferredHeight: 16
+                                    Layout.alignment: Qt.AlignVCenter
+                                    source: iconSrc
+                                    sourceSize.width: 16
+                                    sourceSize.height: 16
+                                    smooth: false
+                                }
+
                                 Text {
                                     text: modelData.name || modelData.id
                                     font.family: theme.uiFont
@@ -203,25 +222,31 @@ Item {
 
                                 Item { Layout.fillWidth: true }
 
-                                // Status / severity pill
+                                // Status / severity pill (clickable to launch CLI when OPEN CLI or SIGN IN)
                                 Rectangle {
-                                    readonly property bool isNeutralStatus: st === "unauthenticated" || st === "needs_launch"
+                                    id: statusPill
+                                    readonly property bool isActionable: st === "unauthenticated" || st === "needs_launch"
                                     Layout.preferredWidth: pillTxt.implicitWidth + 12
                                     Layout.preferredHeight: Math.round(18 * theme.scale)
                                     radius: theme.isClassic ? 0 : 3
                                     color: {
-                                        if (isNeutralStatus) return theme.faceAlt;
+                                        if (isActionable) {
+                                            if (pillMouse.pressed) return theme.facePressed;
+                                            return pillMouse.containsMouse ? theme.faceHover : theme.faceAlt;
+                                        }
                                         if (st !== "ok") return theme.critColor;
                                         if (sev === "crit") return theme.critColor;
                                         if (sev === "warn") return theme.warnColor;
                                         return theme.okColor;
                                     }
-                                    border.width: isNeutralStatus ? 1 : 0
-                                    border.color: theme.bevelShadow
+                                    border.width: isActionable ? 1 : 0
+                                    border.color: (isActionable && pillMouse.containsMouse) ? theme.text : theme.bevelShadow
 
                                     Text {
                                         id: pillTxt
                                         anchors.centerIn: parent
+                                        anchors.horizontalCenterOffset: (statusPill.isActionable && pillMouse.pressed) ? 1 : 0
+                                        anchors.verticalCenterOffset: (statusPill.isActionable && pillMouse.pressed) ? 1 : 0
                                         text: {
                                             if (st === "unauthenticated") return "SIGN IN";
                                             if (st === "needs_launch") return "OPEN CLI";
@@ -233,7 +258,18 @@ Item {
                                         }
                                         font.family: theme.uiFont
                                         font.pixelSize: theme.fs(10)
-                                        color: parent.isNeutralStatus ? theme.textMuted : "#FFFFFF"
+                                        color: statusPill.isActionable
+                                            ? (pillMouse.containsMouse ? theme.text : theme.textMuted)
+                                            : "#FFFFFF"
+                                    }
+
+                                    MouseArea {
+                                        id: pillMouse
+                                        anchors.fill: parent
+                                        enabled: statusPill.isActionable
+                                        hoverEnabled: true
+                                        cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        onClicked: full.rootItem.launchProviderCli(modelData.id, st)
                                     }
                                 }
                             }

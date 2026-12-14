@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Clean-room pixel-sharp 4-point Gemini/Antigravity sparkle on subtle retro bevel badge -->
+  <rect x="1" y="1" width="14" height="14" fill="#0A246A"/>
+  <rect x="1" y="1" width="14" height="1" fill="#4B79C9"/>
+  <rect x="1" y="1" width="1" height="14" fill="#4B79C9"/>
+  <rect x="1" y="14" width="14" height="1" fill="#05133A"/>
+  <rect x="14" y="1" width="1" height="14" fill="#05133A"/>
+  <!-- Crisp 4-point star -->
+  <rect x="7" y="3" width="2" height="10" fill="#70D6FF"/>
+  <rect x="3" y="7" width="10" height="2" fill="#70D6FF"/>
+  <rect x="6" y="5" width="4" height="6" fill="#A8E8FF"/>
+  <rect x="5" y="6" width="6" height="4" fill="#A8E8FF"/>
+  <rect x="7" y="7" width="2" height="2" fill="#FFFFFF"/>
+</svg>
