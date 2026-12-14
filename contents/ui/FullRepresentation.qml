@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 
 Item {
@@ -54,16 +55,13 @@ Item {
                 anchors.rightMargin: 4
                 spacing: 7
 
-                // Classic 14x14 oscilloscope icon
-                Rectangle {
-                    width: 14
-                    height: 14
-                    color: "#000000"
-                    border.width: 1
-                    border.color: "#FFFFFF"
-                    Rectangle { x: 2; y: 8; width: 2; height: 4; color: "#00E600" }
-                    Rectangle { x: 6; y: 5; width: 2; height: 7; color: "#00E600" }
-                    Rectangle { x: 10; y: 2; width: 2; height: 10; color: "#FFAA00" }
+                // Native 16x16 icon-theme recreation (Redmond97 / ClassicOS2000 / Plasma2000)
+                Kirigami.Icon {
+                    Layout.preferredWidth: 16
+                    Layout.preferredHeight: 16
+                    source: "utilities-system-monitor"
+                    smooth: false
+                    animated: false
                 }
 
                 Text {
@@ -180,8 +178,7 @@ Item {
                                 Text {
                                     text: modelData.name || modelData.id
                                     font.family: theme.uiFont
-                                    font.pixelSize: theme.fs(13)
-                                    font.bold: true
+                                    font.pixelSize: theme.fs(12)
                                     color: theme.text
                                 }
 
@@ -234,7 +231,6 @@ Item {
                                         }
                                         font.family: theme.uiFont
                                         font.pixelSize: theme.fs(10)
-                                        font.bold: true
                                         color: st === "unauthenticated" ? theme.textMuted : "#FFFFFF"
                                     }
                                 }
@@ -269,7 +265,6 @@ Item {
                                             text: b.label || ""
                                             font.family: theme.uiFont
                                             font.pixelSize: theme.fs(12)
-                                            font.bold: true
                                             color: theme.text
                                         }
 
@@ -279,7 +274,6 @@ Item {
                                             text: Math.round(b.usedPct || 0) + "% used"
                                             font.family: theme.monoFont
                                             font.pixelSize: theme.fs(12)
-                                            font.bold: true
                                             color: b.severity === "ok" ? theme.text : theme.severityColor(b.severity)
                                         }
 
@@ -327,10 +321,9 @@ Item {
                                             text: b.etaText || ""
                                             font.family: theme.uiFont
                                             font.pixelSize: theme.fs(11)
-                                            font.bold: b.willHitLimit === true
                                             color: b.willHitLimit
                                                 ? theme.severityColor(b.severity === "ok" ? "warn" : b.severity)
-                                                : theme.okColor
+                                                : theme.textMuted
                                         }
                                     }
                                 }
