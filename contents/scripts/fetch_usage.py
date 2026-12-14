@@ -491,16 +491,27 @@ def fetch_claude(force: bool = False) -> dict[str, Any]:
 
     oauth = creds.get("claudeAiOauth") or {}
     access_token = oauth.get("accessToken")
+    refresh_token = oauth.get("refreshToken")
     sub_type = str(oauth.get("subscriptionType") or oauth.get("rateLimitTier") or "").strip()
     plan_label = sub_type.replace("_", " ").title() if sub_type else "OAuth"
 
     if not access_token:
+        if refresh_token:
+            return {
+                "id": "claude",
+                "name": "Claude Code",
+                "shortName": "CLD",
+                "status": "needs_launch",
+                "message": "Connected — launch claude to refresh session",
+                "plan": plan_label,
+                "buckets": [],
+            }
         return {
             "id": "claude",
             "name": "Claude Code",
             "shortName": "CLD",
             "status": "unauthenticated",
-            "message": "No OAuth token — run 'claude auth login'",
+            "message": "Not signed in — run 'claude auth login'",
             "plan": "",
             "buckets": [],
         }
@@ -513,8 +524,8 @@ def fetch_claude(force: bool = False) -> dict[str, Any]:
                 "id": "claude",
                 "name": "Claude Code",
                 "shortName": "CLD",
-                "status": "unauthenticated",
-                "message": "OAuth token expired — open claude to refresh",
+                "status": "needs_launch",
+                "message": "Connected — launch claude to refresh session",
                 "plan": plan_label,
                 "buckets": [],
             }
@@ -605,6 +616,16 @@ def fetch_claude(force: bool = False) -> dict[str, Any]:
                 "buckets": [],
             }
         if exc.code in (401, 403):
+            if exc.code == 401 and refresh_token:
+                return {
+                    "id": "claude",
+                    "name": "Claude Code",
+                    "shortName": "CLD",
+                    "status": "needs_launch",
+                    "message": "Connected — launch claude to refresh session (HTTP 401)",
+                    "plan": plan_label,
+                    "buckets": [],
+                }
             return {
                 "id": "claude",
                 "name": "Claude Code",

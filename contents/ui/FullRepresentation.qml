@@ -205,17 +205,18 @@ Item {
 
                                 // Status / severity pill
                                 Rectangle {
+                                    readonly property bool isNeutralStatus: st === "unauthenticated" || st === "needs_launch"
                                     Layout.preferredWidth: pillTxt.implicitWidth + 12
                                     Layout.preferredHeight: Math.round(18 * theme.scale)
                                     radius: theme.isClassic ? 0 : 3
                                     color: {
-                                        if (st === "unauthenticated") return theme.faceAlt;
+                                        if (isNeutralStatus) return theme.faceAlt;
                                         if (st !== "ok") return theme.critColor;
                                         if (sev === "crit") return theme.critColor;
                                         if (sev === "warn") return theme.warnColor;
                                         return theme.okColor;
                                     }
-                                    border.width: st === "unauthenticated" ? 1 : 0
+                                    border.width: isNeutralStatus ? 1 : 0
                                     border.color: theme.bevelShadow
 
                                     Text {
@@ -223,6 +224,7 @@ Item {
                                         anchors.centerIn: parent
                                         text: {
                                             if (st === "unauthenticated") return "SIGN IN";
+                                            if (st === "needs_launch") return "OPEN CLI";
                                             if (st === "not_installed") return "MISSING";
                                             if (st !== "ok") return "ERROR";
                                             if (sev === "crit") return "HIGH";
@@ -231,7 +233,7 @@ Item {
                                         }
                                         font.family: theme.uiFont
                                         font.pixelSize: theme.fs(10)
-                                        color: st === "unauthenticated" ? theme.textMuted : "#FFFFFF"
+                                        color: parent.isNeutralStatus ? theme.textMuted : "#FFFFFF"
                                     }
                                 }
                             }
