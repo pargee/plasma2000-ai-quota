@@ -61,7 +61,6 @@ PlasmoidItem {
             return;
         }
         isLoading = true;
-        _cmdSeq += 1;
         var flags = " --providers " + shellQuote(csv);
         if (!Plasmoid.configuration.showAgyThirdParty) {
             flags += " --no-agy-3p";
@@ -69,9 +68,9 @@ PlasmoidItem {
         if (force) {
             flags += " --force";
         }
-        // Trailing shell comment with unique seq ensures DataSource treats every poll as a fresh execution
-        var cmd = "python3 " + shellQuote(scriptPath) + flags + " #run=" + _cmdSeq;
-        execSource.connectSource(cmd);
+        // Reconnecting runs the command again. Unique names permanently grow Plasma's QML property map.
+        var cmd = "python3 " + shellQuote(scriptPath) + flags;
+        if (execSource.connectedSources.indexOf(cmd) === -1) execSource.connectSource(cmd);
     }
 
     function launchProviderCli(providerId, status) {
