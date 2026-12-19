@@ -25,7 +25,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install Qt 6 verification tools
-        run: python3 -m pip install --only-binary=:all: PySide6-Essentials==6.10.2
+        run: |
+          python3 -m pip install --only-binary=:all: PySide6-Essentials==6.10.2
 
       - name: Run regression tests
         run: python3 -m unittest discover -s tests -v
