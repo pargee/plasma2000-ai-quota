@@ -24,7 +24,6 @@ PlasmoidItem {
     property string updatedLocal: ""
     property string lastError: ""
     property bool isLoading: false
-    property int _cmdSeq: 0
 
     ThemeTokens {
         id: themeTokens
@@ -69,7 +68,7 @@ PlasmoidItem {
             flags += " --force";
         }
         // Reconnecting runs the command again. Unique names permanently grow Plasma's QML property map.
-        var cmd = "python3 " + shellQuote(scriptPath) + flags;
+        var cmd = "timeout -k 2 30 python3 " + shellQuote(scriptPath) + flags;
         if (execSource.connectedSources.indexOf(cmd) === -1) execSource.connectSource(cmd);
     }
 
@@ -84,13 +83,13 @@ PlasmoidItem {
         } else {
             return;
         }
-        _cmdSeq += 1;
         var launchScript =
             "if command -v ghostty >/dev/null 2>&1; then nohup ghostty -e " + cliCmd + " >/dev/null 2>&1 & " +
             "elif command -v konsole >/dev/null 2>&1; then nohup konsole -e " + cliCmd + " >/dev/null 2>&1 & " +
             "elif command -v alacritty >/dev/null 2>&1; then nohup alacritty -e " + cliCmd + " >/dev/null 2>&1 & " +
             "elif command -v xterm >/dev/null 2>&1; then nohup xterm -e " + cliCmd + " >/dev/null 2>&1 & fi";
-        actionSource.connectSource("sh -c " + shellQuote(launchScript) + " #cli=" + _cmdSeq);
+        var cmd = "sh -c " + shellQuote(launchScript);
+        if (actionSource.connectedSources.indexOf(cmd) === -1) actionSource.connectSource(cmd);
         postLaunchRefresh.restart();
     }
 
