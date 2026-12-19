@@ -12,8 +12,11 @@ This widget runs inside the long-lived `plasmashell` process (often pinned in th
 
 ## Verification Before Committing
 
-Run the automated verifier (also enforced in `.github/workflows/ci.yml`):
+Run the same checks as GitHub Actions. CI installs Qt 6 through
+`PySide6-Essentials` and requires `qmllint`. Locally, use the Qt 6 tools
+from your distribution or set `QMLLINT` to the path of your Qt 6 executable.
 
 ```bash
+python3 -m unittest discover -s tests -v
 python3 scripts/verify.py
 ```
